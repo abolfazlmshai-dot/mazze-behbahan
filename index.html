@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#426348">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<title>مَزه‌بهبهان | طعم اصالت</title>
+<style>
+:root{--green:#426348;--green2:#2f4d36;--cream:#f7f3e9;--paper:#fffdf8;--brown:#765b3e;--gold:#c88c51;--muted:#827d70;--line:#e9e2d5;--red:#a44c3f}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:#282a24;font-family:Tahoma,Arial,sans-serif}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top{max-width:1100px;margin:auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:15px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px}
+.brand b{display:block;color:var(--green);font-size:20px}.brand small{color:var(--muted);font-size:11px}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:0;border-radius:12px;padding:11px 15px;font:inherit;cursor:pointer;background:var(--green);color:white}button:hover,.btn:hover{filter:brightness(.94)}button.secondary{background:#eee8dc;color:var(--brown)}button.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}
+main{max-width:1100px;margin:24px auto;padding:0 18px 90px}
+.hero{background:linear-gradient(115deg,#e9e2d2,#fdfaf2 58%,#e6eadf);border:1px solid var(--line);border-radius:26px;padding:30px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(25px,4vw,39px);line-height:1.5;margin:0 0 8px;color:var(--green2)}.hero p{color:#665f52;line-height:2;margin:0 0 18px}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 10px 12px #76664a25)}
+.search{display:flex;gap:8px;max-width:570px}.search input{flex:1;min-width:0}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:white;padding:12px;font:inherit;color:#333;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--green)}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px;gap:10px}.section-head h2{margin:0;font-size:20px;color:var(--green2)}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:15px 8px;text-align:center;cursor:pointer}.cat span{display:block;font-size:27px;margin-bottom:8px}.cat b{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;overflow:hidden}
+.product-art{height:125px;background:linear-gradient(135deg,#eee7d9,#e5eadf);display:grid;place-items:center;font-size:60px}
+.card-body{padding:14px}.card h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.price{font-weight:bold;color:var(--green);margin:10px 0}.card-actions{display:flex;gap:7px}.card-actions button{flex:1;padding:9px;font-size:12px}
+.storeline{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.tag{background:#edf1e9;color:var(--green);border-radius:30px;padding:4px 8px;font-size:11px}
+.panel{display:none;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:20px}
+.panel.active{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.formgrid .full{grid-column:1/-1}
+.cartrow,.orderrow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#283c2d;color:white;padding:12px 18px;border-radius:12px;display:none;z-index:10}
+.empty{padding:25px;text-align:center;color:var(--muted);background:#fffdf8;border:1px dashed var(--line);border-radius:16px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:23px}.hero-art{display:none}.categories{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}nav{width:100%}nav button{flex:1;padding:9px 7px;font-size:12px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr 1fr}.product-art{height:95px}.card-body{padding:10px}.card h3{font-size:14px}.card-actions{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><div class="logo">م</div><div><b>مَزه‌بهبهان</b><small>طعم اصالت، از دل بهبهان</small></div></div>
+<nav>
+<button class="ghost" onclick="showSection('home')">خانه</button>
+<button class="ghost" onclick="showSection('products')">محصولات</button>
+<button class="ghost" onclick="showSection('cart')">سبد خرید <span id="cartCount">۰</span></button>
+<button class="secondary" onclick="showSection('admin')">پنل فروشنده</button>
+</nav></div></header>
+<main>
+<section id="home">
+<div class="hero"><div><span class="tag">بازار محصولات محلی بهبهان</span><h1>طعم خوبِ محلی،<br>همیشه نزدیک تو</h1><p>لبنیات تازه، فرآورده‌های سنتی و محصولات بومی را از فروشگاه‌های شهر پیدا کن و سفارش بده.</p>
+<div class="search"><input id="searchBox" placeholder="مثلاً ماست حیوانی، دوغ یا خرما..." oninput="renderProducts()"><button onclick="showSection('products')">جست‌وجو</button></div></div><div class="hero-art">🥛🌴</div></div>
+<div class="section-head"><h2>دسته‌بندی محصولات</h2><span class="muted">از تولیدکننده‌های محلی</span></div>
+<div class="categories">
+<div class="cat" onclick="filterCat('ماست')"><span>🥣</span><b>ماست حیوانی</b></div>
+<div class="cat" onclick="filterCat('دوغ')"><span>🍶</span><b>دوغ محلی</b></div>
+<div class="cat" onclick="filterCat('شیر')"><span>🥛</span><b>شیر تازه</b></div>
+<div class="cat" onclick="filterCat('کره')"><span>🧈</span><b>کره و روغن</b></div>
+<div class="cat" onclick="filterCat('کشک')"><span>🫙</span><b>کشک</b></div>
+<div class="cat" onclick="filterCat('خرما')"><span>🌴</span><b>خرمای بهبهان</b></div>
+</div>
+<div class="section-head"><h2>پیشنهادهای محلی</h2><button class="ghost" onclick="showSection('products')">همه محصولات ←</button></div>
+<div class="grid" id="homeProducts"></div>
+</section>
+<section id="products" class="panel"><div class="section-head"><h2>همه محصولات</h2><button class="ghost" onclick="clearFilter()">حذف فیلتر</button></div><div class="grid" id="allProducts"></div></section>
+<section id="cart" class="panel"><h2>سبد خرید</h2><div id="cartItems"></div><div class="section-head"><b id="total">مجموع: ۰ تومان</b><button onclick="checkout()">ثبت سفارش</button></div><p class="muted">در نسخه آزمایشی، ثبت سفارش به‌صورت نمایشی انجام می‌شود.</p></section>
+<section id="admin" class="panel"><h2>پنل فروشنده / مدیریت</h2><p class="muted">برای نمونه دانشگاهی، می‌توانی محصولات فروشگاه را از این قسمت اضافه کنی. اطلاعات در همین مرورگر ذخیره می‌شوند.</p>
+<div class="formgrid">
+<input id="pname" placeholder="نام محصول">
+<select id="pcat"><option>ماست</option><option>دوغ</option><option>شیر</option><option>کره</option><option>کشک</option><option>خرما</option></select>
+<input id="pprice" type="number" placeholder="قیمت به تومان">
+<input id="pstore" placeholder="نام لبنیاتی / فروشگاه">
+<input id="pdesc" class="full" placeholder="توضیح کوتاه محصول">
+</div><p><button onclick="addProduct()">ثبت محصول</button></p><div id="adminList"></div></section>
+<section id="orders" class="panel"><h2>سفارش ثبت شد</h2><div id="orderMessage"></div><button onclick="showSection('home')">بازگشت به خانه</button></section>
+<footer>مَزه‌بهبهان · نسخه نمایشی وب‌اپ · اطلاعات و قیمت‌ها نمونه هستند</footer>
+</main><div class="toast" id="toast"></div>
+<script>
+const defaults=[
+{id:1,name:'ماست حیوانی محلی',cat:'ماست',price:95000,store:'لبنیاتی سنتی بهار',desc:'ماست محلی با بافت غلیظ',emoji:'🥣'},
+{id:2,name:'دوغ محلی نعنا',cat:'دوغ',price:45000,store:'لبنیاتی بهار',desc:'دوغ خنک با عطر نعنا',emoji:'🍶'},
+{id:3,name:'شیر تازه روز',cat:'شیر',price:55000,store:'لبنیاتی دشتستان',desc:'شیر تازه؛ نیازمند نگهداری در یخچال',emoji:'🥛'},
+{id:4,name:'کره محلی',cat:'کره',price:180000,store:'محصولات روستایی زاگرس',desc:'کره سنتی با عطر دلپذیر',emoji:'🧈'},
+{id:5,name:'کشک محلی',cat:'کشک',price:120000,store:'لبنیاتی سنتی بهار',desc:'کشک غلیظ و مناسب آش و غذا',emoji:'🫙'},
+{id:6,name:'خرمای بهبهان',cat:'خرما',price:160000,store:'باغداران بهبهان',desc:'خرمای محلی؛ بسته یک کیلویی',emoji:'🌴'}
+];
+let products=JSON.parse(localStorage.getItem('mazeProducts')||'null')||defaults;
+let cart=JSON.parse(localStorage.getItem('mazeCart')||'[]'), activeCat='';
+const money=n=>Number(n).toLocaleString('fa-IR')+' تومان';
+function save(){localStorage.setItem('mazeProducts',JSON.stringify(products));localStorage.setItem('mazeCart',JSON.stringify(cart));}
+function showToast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+function showSection(id){document.querySelectorAll('main>section').forEach(s=>s.classList.remove('active'));if(id==='home')document.getElementById('home').style.display='block';else{document.getElementById('home').style.display='none';document.getElementById(id).classList.add('active')}if(id==='cart')renderCart();if(id==='admin')renderAdmin();if(id==='products')renderProducts();window.scrollTo(0,0)}
+function card(p){return `<article class="card"><div class="product-art">${p.emoji||'🧺'}</div><div class="card-body"><div class="storeline"><span class="tag">${p.cat}</span><span class="muted">محلی</span></div><h3>${p.name}</h3><div class="muted">${p.store||'فروشگاه محلی'}</div><div class="muted">${p.desc||''}</div><div class="price">${money(p.price)}</div><div class="card-actions"><button onclick="addCart(${p.id})">افزودن به سبد</button><button class="secondary" onclick="showToast('اطلاعات تماس فروشگاه در نسخه بعدی اضافه می‌شود')">جزئیات</button></div></div></article>`}
+function renderProducts(){let q=(document.getElementById('searchBox')?.value||'').trim();let list=products.filter(p=>(!activeCat||p.cat===activeCat)&&(!q||(p.name+p.cat+p.store).includes(q)));document.getElementById('allProducts').innerHTML=list.length?list.map(card).join(''):'<div class="empty">محصولی پیدا نشد.</div>';document.getElementById('homeProducts').innerHTML=products.slice(0,3).map(card).join('')}
+function filterCat(c){activeCat=c;showSection('products');renderProducts()}
+function clearFilter(){activeCat='';document.getElementById('searchBox').value='';renderProducts()}
+function addCart(id){let p=products.find(x=>x.id===id);let row=cart.find(x=>x.id===id);if(row)row.qty++;else cart.push({id,qty:1});save();updateCount();showToast('به سبد خرید اضافه شد')}
+function updateCount(){document.getElementById('cartCount').textContent=cart.reduce((a,x)=>a+x.qty,0).toLocaleString('fa-IR')}
+function renderCart(){let el=document.getElementById('cartItems');if(!cart.length){el.innerHTML='<div class="empty">سبد خریدت هنوز خالیه.</div>';document.getElementById('total').textContent='مجموع: ۰ تومان';return}let total=0;el.innerHTML=cart.map(r=>{let p=products.find(x=>x.id===r.id);if(!p)return '';total+=p.price*r.qty;return `<div class="cartrow"><div><b>${p.name}</b><div class="muted">${money(p.price)} × ${r.qty}</div></div><div><button class="secondary" onclick="changeQty(${r.id},-1)">−</button> ${r.qty} <button onclick="changeQty(${r.id},1)">+</button></div></div>`}).join('');document.getElementById('total').textContent='مجموع: '+money(total)}
+function changeQty(id,n){let r=cart.find(x=>x.id===id);if(!r)return;r.qty+=n;if(r.qty<=0)cart=cart.filter(x=>x.id!==id);save();updateCount();renderCart()}
+function checkout(){if(!cart.length){showToast('سبد خرید خالی است');return}let count=cart.reduce((a,x)=>a+x.qty,0);cart=[];save();updateCount();document.getElementById('orderMessage').innerHTML=`<div class="empty">سفارش آزمایشی شما با ${count.toLocaleString('fa-IR')} قلم کالا ثبت شد. برای سفارش واقعی باید اطلاعات فروشگاه و روش ارتباط اضافه شود.</div>`;showSection('orders')}
+function addProduct(){let name=document.getElementById('pname').value.trim(),cat=document.getElementById('pcat').value,price=Number(document.getElementById('pprice').value),store=document.getElementById('pstore').value.trim(),desc=document.getElementById('pdesc').value.trim();if(!name||!price||!store){showToast('نام، قیمت و نام فروشگاه را وارد کن');return}let em={ماست:'🥣',دوغ:'🍶',شیر:'🥛',کره:'🧈',کشک:'🫙',خرما:'🌴'};products.unshift({id:Date.now(),name,cat,price,store,desc,emoji:em[cat]});save();renderProducts();renderAdmin();['pname','pprice','pstore','pdesc'].forEach(id=>document.getElementById(id).value='');showToast('محصول ثبت شد')}
+function renderAdmin(){document.getElementById('adminList').innerHTML='<h3>محصولات ثبت‌شده</h3>'+products.map(p=>`<div class="orderrow"><span>${p.name} <small class="muted">(${p.store})</small></span><button class="secondary" onclick="deleteProduct(${p.id})">حذف</button></div>`).join('')}
+function deleteProduct(id){products=products.filter(p=>p.id!==id);cart=cart.filter(x=>x.id!==id);save();renderAdmin();renderProducts();updateCount()}
+renderProducts();updateCount();
+</script>
+<script>if ("serviceWorker" in navigator) { window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {})); }</script>
+</body></html>
